@@ -1,0 +1,17 @@
+{
+  "name": "game-zone-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GAME ZONE PRO website and payment server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "firebase-admin": "^12.7.0"
+  }
+}

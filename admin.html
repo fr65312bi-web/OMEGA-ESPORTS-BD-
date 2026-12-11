@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" href="admin-logo.png">
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="manifest" href="admin-manifest.json">
+    <meta name="theme-color" content="#0b1220">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="admin-192.png">
+    <title>OMEGA ESPORTS BD ADMIN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-material-ui/material-ui.min.css" rel="stylesheet">
+
+    <style>
+        /* ========================================
+           ROOT VARIABLES — Light Theme (Screenshot Style)
+           ======================================== */
+        :root {
+            --bg-body: #e3ebfa; /* হালকা নীল ব্যাকগ্রাউন্ড */
+            --bg-card: #ffffff; /* সাদা কার্ড */
+            --primary: #0f766e; /* ডার্ক টিল/গ্রিন */
+            --primary-light: #ccfbf1;
+            --text-dark: #111827;
+            --text-gray: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --radius: 20px;
+            --radius-sm: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+        input, textarea, select { user-select: text !important; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            padding-bottom: 80px;
+            min-height: 100vh;
+        }
+
+        /* Glass Header */
+        .admin-header {
+            background: #fff;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .admin-logo { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 10px; color: var(--text-dark); }
+        .admin-logo .logo-icon {
+            width: 36px; height: 36px;
+            background: #000;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; color: #fff;
+        }
+        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .header-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: #f3f4f6; border: none;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: var(--text-dark); transition: all 0.2s;
+        }
+        .header-btn.danger { background: #fee2e2; color: var(--danger); }
+
+        /* Sections */
+        .section { display: none; padding: 20px 24px; animation: slideUp 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Stat Card */
+        .stat-card {
+            background: #0f766e;
+            padding: 24px;
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            color: #fff;
+            box-shadow: var(--shadow);
+        }
+        .stat-val { font-size: 36px; font-weight: 800; line-height: 1; }
+        .stat-lbl { font-size: 13px; opacity: 0.9; font-weight: 500; margin-top: 6px; }
+
+        /* Dashboard Grid */
+        .grid-section-title { font-size: 13px; color: var(--text-gray); font-weight: 700; margin: 24px 0 14px; text-transform: uppercase; }
+        .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .dash-item {
+            background: #fff;
+            padding: 20px 16px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .dash-item:active { transform: scale(0.96); }
+        .dash-icon-box {
+            width: 48px; height: 48px; border-radius: 16px;
+            margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+        .dash-text { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+        .dash-badge {
+            position: absolute; top: -6px; right: -6px;
+            background: var(--danger); color: #fff;
+            font-size: 10px; font-weight: 800;
+            min-width: 22px; height: 22px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid var(--bg-body);
+        }
+
+        /* List Cards */
+        .list-container { display: flex; flex-direction: column; gap: 14px; }
+        .flat-card {
+            background: #fff;
+            padding: 18px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .fc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .fc-title { font-weight: 800; font-size: 16px; color: var(--text-dark); }
+        .fc-tag { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 700; }
+        .tag-yellow { background: #fef3c7; color: #b45309; }
+        .tag-green { background: #d1fae5; color: #047857; }
+        .tag-blue { background: #dbeafe; color: #1d4ed8; }
+        .tag-danger { background: #fee2e2; color: #b91c1c; }
+
+        .fc-detail { font-size: 13px; color: var(--text-gray); margin-bottom: 6px; display: flex; justify-content: space-between; }
+        .fc-value { color: var(--text-dark); font-weight: 600; }
+        .fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+        /* Category Row */
+        .cat-card-row { display: flex; align-items: center; gap: 14px; }
+        .cat-img { width: 50px; height: 50px; border-radius: var(--radius-sm); object-fit: cover; background: #f3f4f6; }
+        .cat-info { flex: 1; }
+        .cat-actions { display: flex; gap: 8px; }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 16px; border-radius: var(--radius-sm);
+            border: none; font-size: 13px; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .btn-primary { background: #0f766e; color: #fff; }
+        .btn-danger { background: #fee2e2; color: var(--danger); }
+        .btn-success { background: #d1fae5; color: #047857; }
+
+        /* Inputs */
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-size: 12px; color: var(--text-gray); margin-bottom: 6px; font-weight: 600; }
+        .form-input {
+            width: 100%; background: #f9fafb;
+            border: 1px solid var(--border);
+            color: var(--text-dark); padding: 14px 16px;
+            border-radius: var(--radius-sm); outline: none; font-size: 14px;
+        }
+        .form-input:focus { border-color: var(--primary); background: #fff; }
+
+        /* Back Nav */
+        .back-nav {
+            display: inline-flex; align-items: center; gap: 10px;
+            color: var(--text-dark); font-size: 16px; font-weight: 700;
+            margin-bottom: 20px; cursor: pointer; background: none; border: none;
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 60px; height: 60px; background: #0f766e;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 24px; color: #fff; box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+            cursor: pointer; z-index: 90; border: none;
+        }
+
+        /* Search Box */
+        .search-box { position: relative; margin-bottom: 20px; }
+        .search-box i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-gray); }
+        .search-input { padding-left: 44px; border-radius: 20px; }
+
+        /* Auth Overlay (PIN) */
+        #auth-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-body); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .pin-title { font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+        .pin-sub { font-size: 13px; color: var(--text-gray); margin-bottom: 30px; }
+        .pin-dots { display: flex; gap: 16px; margin-bottom: 40px; }
+        .dot { width: 14px; height: 14px; border-radius: 50%; background: #cbd5e1; transition: all 0.2s; }
+        .dot.filled { background: #0f766e; transform: scale(1.2); }
+        .numpad { display: grid; grid-template-columns: repeat(3, 80px); gap: 20px; }
+        .num-key {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: #fff; display: flex; justify-content: center; align-items: center;
+            font-size: 26px; font-weight: 700; color: var(--text-dark);
+            cursor: pointer; box-shadow: var(--shadow); border: none;
+        }
+        .num-key:active { background: #f3f4f6; transform: scale(0.95); }
+        .num-key.empty { background: transparent; box-shadow: none; cursor: default; }
+
+        /* SweetAlert2 Overrides */
+        .swal2-popup { background: #fff !important; border-radius: 20px !important; color: var(--text-dark) !important; font-family: 'Outfit', sans-serif !important; }
+        .swal2-title, .swal2-html-container, .swal2-input, .swal2-textarea, .swal2-select { color: var(--text-dark) !important; }
+        .swal2-input, .swal2-textarea, .swal2-select { background: #f9fafb !important; border: 1px solid var(--border) !important; }
+        .swal2-confirm { background: #0f766e !important; border-radius: 12px !important; font-weight: 700 !important; }
+        .swal2-cancel { background: #f3f4f6 !important; color: var(--text-dark) !important; border-radius: 12px !important; }
+
+        @media (max-width: 480px) {
+            .numpad { gap: 14px; }
+            .num-key { width: 70px; height: 70px; font-size: 22px; }
+        }
+
+        #auth-overlay { display: none; }
+        #gate { position: fixed; inset: 0; z-index: 10000; background: radial-gradient(90% 55% at 50% 0%, #0f2a66 0%, #04070f 68%); color: #f1f5ff;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 26px; text-align: center; }
+        #gate.hidden { display: none; }
+        #gate .g-logo { width: 150px; height: 150px; border-radius: 34px; box-shadow: 0 0 0 1px rgba(143,184,255,.25), 0 20px 70px rgba(47,123,255,.5); }
+        #gate h2 { font-size: 22px; font-weight: 800; }
+        #gate p { font-size: 14px; color: #9fb0d4; max-width: 330px; line-height: 1.75; }
+        #gate .g-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 320px; padding: 15px; border: 0; border-radius: 14px; background: #fff; color: #111; font-weight: 800; font-size: 16px; cursor: pointer; }
+        #gate .g-btn svg { width: 22px; height: 22px; }
+        #gate .g-kick h2 { color: #f87171; }
+        .admin-logo img { width: 34px; height: 34px; border-radius: 9px; }
+        body.helper .dash-item:not([data-helper]) { opacity: .35; }
+    </style>
+</head>
+<body>
+
+    <!-- GMAIL GATE -->
+    <div id="gate">
+        <div id="g-kick" class="g-kick" style="display:none;flex-direction:column;align-items:center;gap:16px;width:100%;">
+            <img class="g-logo" src="admin-logo.png" alt="ADMIN">
+            <h2>আপনাকে কিক মারা হয়েছে</h2>
+            <p>অ্যাডমিনের অনুমতি ছাড়া ঢোকার জন্য আপনাকে অ্যাডমিন প্যানেল থেকে কিক মারা হয়েছে।</p>
+            <div id="g-lock" style="font-size:13px;color:#9fb0d4;"></div>
+        </div>
+    </div>
+
+    <!-- AUTH OVERLAY -->
+    <div id="auth-overlay">
+        <img src="admin-logo.png" alt="" style="width:92px;height:92px;border-radius:22px;margin-bottom:12px;">
+        <div class="pin-title">ADMIN Login</div>
+        <div class="pin-sub">PIN লিখুন</div>
+        <div class="pin-dots" id="pin-dots">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="numpad">
+            <div class="num-key" onclick="typePin(1)">1</div>
+            <div class="num-key" onclick="typePin(2)">2</div>
+            <div class="num-key" onclick="typePin(3)">3</div>
+            <div class="num-key" onclick="typePin(4)">4</div>
+            <div class="num-key" onclick="typePin(5)">5</div>
+            <div class="num-key" onclick="typePin(6)">6</div>
+            <div class="num-key" onclick="typePin(7)">7</div>
+            <div class="num-key" onclick="typePin(8)">8</div>
+            <div class="num-key" onclick="typePin(9)">9</div>
+            <div class="num-key empty"></div>
+            <div class="num-key" onclick="typePin(0)">0</div>
+            <div class="num-key" onclick="delPin()" style="color:var(--danger);"><i class="fas fa-backspace"></i></div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="admin-header">
+        <div class="admin-logo">
+            <img src="admin-logo.png" alt="">
+            <span>ADMIN PANEL</span>
+        </div>
+        <div class="header-actions">
+            <button class="header-btn danger" onclick="adminLogout()" title="Logout">
+                <i class="fas fa-power-off"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="section active">
+        <div class="stat-card">
+            <div class="stat-val" id="stat-users">0</div>
+            <div class="stat-lbl">Total Registered Users</div>
+        </div>
+
+        <div class="grid-section-title">Core Modules</div>
+        <div class="dash-grid">
+            <div class="dash-item" onclick="navTo('matches')">
+                <div class="dash-icon-box" style="background: #f3e8ff; color: #7c3aed;"><i class="fas fa-gamepad"></i></div>
+                <div class="dash-text">Matches</div>
+            </div>
+            <div class="dash-item" onclick="navTo('categories')">
+                <div class="dash-icon-box" style="background: #dbeafe; color: #2563eb;"><i class="fas fa-layer-group"></i></div>
+                <div class="dash-text">Categories</div>
+            </div>
+            <div class="dash-item" onclick="navTo('users')">
+                <div class="dash-icon-box" style="background: #d1fae5; color: #059669;"><i class="fas fa-users"></i></div>
+                <div class="dash-text">Users</div>
+            </div>
+            <div class="dash-item" onclick="navTo('withdraw')" style="position:relative;">
+                <div class="dash-icon-box" style="background: #fee2e2; color: #dc2626;"><i class="fas fa-wallet"></i></div>
+                <div class="dash-text">Withdrawals</div>
+                <div id="withdraw-badge" class="dash-badge" style="display:none;">0</div>
+            </div>
+        </div>
+
+        <div class="grid-section-title">Configuration</div>
+        <div class="dash-grid">
+            <div class="dash-item" onclick="navTo('reader')">
+                <div class="dash-icon-box" style="background: #e0f2fe; color: #0284c7;"><i class="fas fa-sms"></i></div>
+                <div class="dash-text">SMS Reader</div>
+            </div>
+            <div class="dash-item" onclick="navTo('binance')">
+                <div class="dash-icon-box" style="background: #fef9c3; color: #ca8a04;"><i class="fas fa-coins"></i></div>
+                <div class="dash-text">Binance</div>
+            </div>
+            <div class="dash-item" onclick="navTo('settings')">
+                <div class="dash-icon-box" style="background: #fef3c7; color: #d97706;"><i class="fas fa-sliders-h"></i></div>
+                <div class="dash-text">App Settings</div>
+            </div>
+            <div class="dash-item" onclick="navTo('sliders')">
+                <div class="dash-icon-box" style="background: #fce7f3; color: #db2777;"><i class="fas fa-images"></i></div>
+                <div class="dash-text">Banners</div>
+            </div>
+            <div class="dash-item" onclick="navTo('notify')">
+                <div class="dash-icon-box" style="background: #ccfbf1; color: #0d9488;"><i class="fas fa-paper-plane"></i></div>
+                <div class="dash-text">Notify</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="sec-categories" class="section">
+        <button class="back-nav" onclick="navTo('dashboard')"><i class="fas fa-chevron-left"></i> Back</button>
+        <div class="list-container" id="category-list"></div>
+        <button class="fab" onclick="addCategory()"><i class="fas fa-plus"></i></button>
+    </section>
+
+    <!-- MATCHES -->
+    <section id="sec-matches" class="section">
+        <button class="back-nav" onclick="navTo('dashboard')"><i class="fas fa-chevron-left"></i> Back</button>
+        <div class="list-container" id="match-list"></div>
+        <button class="fab" onclick="createMatchPopup()"><i class="fas fa-plus"></i></button>
+    </section>
+
+    <!-- USERS -->
+    <section id="sec-users" class="section">
+        <button class="back-nav" onclick="navTo('dashboard')"><i class="fas fa-chevron-left"></i> Back</button>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="user-search" class="form-input search-input" placeholder="Search users..." onkeyup="filterUsers()">
+        </div>
+        <div class="list-container" id="user-list"></div>
+    </section>
+
+    <!-- WITHDRAWALS -->
+    <section id="sec-withdraw" class="section">
+        <button class="back-nav" onclick="navTo('dashboard')"><i class="fas fa-chevron-left"></i> Back</button>
+        <div class="list-container" id="withdraw-list"></div>
+    </section>
+
+    <!-- SMS READER -->
+    <section id="sec-reader" class="section">
+        <button class="back-nav" onclick="navTo('dashboard')"><i class="fas fa-chevron-left"></i> Back</button>
+        <div class="flat-card" id="rd-overview">
+            <h4 style="margin-bottom:10px; color:var(--primary); font-weight:800;">SMS Reader – অবস্থা</h4>
+            <div id="rd-health" style="font-size:13px; font-weight:700; margin-bottom:10px;">যাচাই হচ্ছে...</div>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; text-align:center;">
+                <div style="background:#f1f5f9; border-radius:12px; padding:10px 2px;"><div id="rd-c-recv" style="font-size:20px; font-weight:800;">0</div><div style="font-size:10.5px; color:#64748b;">আজ এসেছে</div></div>
+                <div style="background:#ecfdf5; border-radius:12px; padding:10px 2px;"><div id="rd-c-used" style="font-size:20px; font-weight:800; color:#16a34a;">0</div><div style="font-size:10.5px; color:#64748b;">আজ ব্যবহৃত</div></div>
+                <div style="background:#fff7ed; border-radius:12px; padding:10px 2px;"><div id="rd-c-wait" style="font-size:20px; font-weight:800; color:#d97706;">0</div><div style="font-size:10.5px; color:#64748b;">অপেক্ষায়</div></div>
+                <div style="background:#fef2f2; border-radius:12px; padding:10px 2px;"><div id="rd-c-bad" style="font-size:20px; font-weight:800; color:#dc2626;">0</div><div style="font-size:10.5px; color:#64748b;">পড়া যায়নি</div></div>
+            </div>
+            <div id="rd-sum" style="font-size:12px; color:#64748b; margin-top:10px;"></div>
+            <button class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="refreshReaderHealth()"><i class="fas fa-rotate"></i> আবার যাচাই করুন</button>
+        </div>
+        <div style="height:16px;"></div>
+        <div class="flat-card">
+            <h4 style="margin-bottom:8px; color:var(--primary); font-weight:800;">SMS অ্যাপে যা বসাতে হবে</h4>
+            <div style="font-size:12px; color:var(--text-gray); line-height:1.8;">
+                <b>সার্ভারের ঠিকানা:</b>
+                <div style="display:flex; gap:8px; margin:4px 0 8px;"><input type="text" id="rd-origin" class="form-input" readonly style="margin:0; flex:1;"><button class="btn btn-primary" style="flex:none; padding:8px 12px;" onclick="copyText(document.getElementById('rd-origin').value)"><i class="fas fa-copy"></i></button></div>
+                <a href="/omega-sms-reader.apk" download style="display:block; text-align:center; background:#16a34a; color:#fff; font-weight:700; padding:10px; border-radius:10px; margin-bottom:8px; text-decoration:none;"><i class="fas fa-download"></i> OMEGA SMS Reader অ্যাপ ডাউনলোড</a>
+                ১) নিচে "নতুন Key" বানান (প্রতিটি ফোনের জন্য আলাদা Key)।<br>
+                ২) SMS অ্যাপে প্রজেক্টের Key ঘরে Key অথবা "URL কপি" করা পুরো লিংক পেস্ট করুন (সার্ভারের ঠিকানা অ্যাপে আগে থেকেই দেওয়া আছে)।<br>
+                ৩) যে SIM-এ bKash/Nagad/Rocket-এর SMS আসে সেটি বাছুন, চালু করুন।<br>
+                ৪) অ্যাপে ব্যাটারি "Unrestricted" ও SMS Permission দিন।<br>
+                ৫) নিজের নাম্বারে ১ টাকা পাঠিয়ে পরীক্ষা করুন — এই পাতায় "আজ এসেছে" ১ বাড়বে।
+            </div>
+        </div>
+        <div style="height:16px;"></div>
+        <div class="flat-card">
+            <h4 style="margin-bottom:8px; color:#d97706; font-weight:800;">অপেক্ষমান ডিপোজিট রিকোয়েস্ট</h4>
+            <div style="font-size:12px; color:var(--text-gray); line-height:1.7; margin-bottom:8px;">প্লেয়ার TrxID দিয়েছে কিন্তু SMS এখনো আসেনি। SMS এলে ব্যালান্স নিজে থেকেই যোগ হবে। আপনি টাকা পেয়ে থাকলে "অ্যাপ্রুভ" চাপলেই হবে।</div>
+            <div id="dep-req-list"><div style="color:#64748b;font-size:13px;">নেই।</div></div>
+        </div>
+        <div style="height:16px;"></div>
+        <div class="flat-card">
+            <h4 style="margin-bottom:8px; color:#7c3aed; font-weight:800;">ম্যানুয়াল ক্রেডিট (SMS না এলে)</h4>
+            <div style="font-size:12px; color:var(--text-gray); line-height:1.7; margin-bottom:8px;">SMS মেলেনি বা আসেনি — আপনি নিজে টাকা পেয়েছেন নিশ্চিত হলে প্লেয়ারের ইমেইল ও টাকা দিন। একই TrxID দ্বিতীয়বার ক্রেডিট হবে না।</div>
+            <input type="email" id="mc-email" class="form-input" placeholder="প্লেয়ারের ইমেইল">
+            <div style="display:flex; gap:8px;"><input type="number" id="mc-amount" class="form-input" placeholder="টাকা" style="flex:1;"><input type="text" id="mc-trx" class="form-input" placeholder="TrxID (ঐচ্ছিক)" style="flex:2;"></div>
+            <button class="btn btn-primary" style="width:100%; background:#7c3aed;" onclick="manualCredit()"><i class="fas fa-plus"></i> ব্যালান্সে যোগ করুন</button>
+        </div>
+        <div style="height:16px;"></div>
+        <div class="flat-card">
+            <h4 style="margin-bottom:8px; color:var(--primary); font-weight:800;">SMS Reader Key</h4>
+            <div style="font-size:12px; color:var(--text-gray); line-height:1.7; margin-bottom:10px;">যে ফোনে bKash/Nagad/Rocket-এর SMS আসে, সেই ফোনের SMS-ফরোয়ার্ড অ্যাপে নিচের <b>Webhook URL</b> বসান। প্রতিটা ফোনের জন্য আলাদা Key বানান। কোনো ফোন হারালে ওই Key Disable বা Delete করুন।</div>
+            <div id="sms-status" style="font-size:13px; font-weight:700; margin-bottom:12px;"></div>
+            <div style="display:flex; gap:8px;"><input type="text" id="sms-key-name" class="form-input" placeholder="ফোনের নাম (যেমন: Phone 1)" style="margin:0; flex:1;"><button class="btn btn-primary" onclick="addSmsKey()" style="flex:none;"><i class="fas fa-key"></i> নতুন Key</button></div>
+            <div id="sms-key-list" style="margin-top:12px;"></div>
+            <div style="font-size:11.5px; color:var(--text-gray); line-height:1.7; margin-top:10px;">অ্যাপের Method: <b>POST</b>। Body (JSON): <code>{"from":"%from%","text":"%text%"}</code>। ফরোয়ার্ড অ্যাপে শুধু bKash, Nagad, Rocket (বা 16216) থেকে আসা SMS ফরোয়ার্ড করুন।</div>
+        </div>
+        <div style="height:16px;"></div>
+        <div class="flat-card">
+            <h4 style="margin-bottom:8px; color:var(--primary); font-weight:800;">Auto Pay – আসা SMS</h4>
+            <div style="font-size:12px; color:var(--text-gray); line-height:1.7;">SMS ফরওয়ার্ড অ্যাপ থেকে আসা bKash/Nagad/Rocket SMS এখানে জমা হয়। ইউজার TrxID দিলে সার্ভার এখান থেকে মিলিয়ে ব্যালেন্স যোগ করে।</div>
+        </div>
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:12px; color:var(--success); font-weight:800;">Received SMS</h4>
+            <div id="sms-inbox-list"></div>
+        </div>
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:12px; color:var(--warning); font-weight:800;">পড়া যায়নি এমন SMS</h4>
+            <div id="sms-unparsed-list"></div>
+        </div>
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:12px; font-weight:800;">ব্যবহৃত TrxID (Auto Pay)</h4>
+            <div id="autopay-used-list"></div>
+        </div>
+    </section>
+
+    <!-- BINANCE (India) -->
+    <section id="sec-binance" class="section">
+        <button class="back-nav" onclick="navTo('dashboard')"><i class="fas fa-chevron-left"></i> Back</button>
+        <div class="flat-card">
+            <h4 style="margin-bottom:8px; color:#ca8a04; font-weight:800;">Binance পেমেন্ট (ইন্ডিয়ান প্লেয়ার)</h4>
+            <div style="font-size:12px; color:var(--text-gray); line-height:1.7; margin-bottom:12px;">১) প্লেয়ার আপনাকে মেসেজ করে। ২) সে Binance-এ টাকা পাঠালে আপনি Binance অ্যাপে এসেছে কি না দেখুন। ৩) এসে থাকলে নিচে ওই <b>Transaction ID</b> আর <b>ডলার</b> লিখে "Confirm" দিন। ৪) প্লেয়ার ওই ID দিয়ে VERIFY করলে সাথে সাথে ব্যালান্স যোগ হবে। এক ID একবারই কাজ করে।</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input type="text" id="bn-trx" class="form-input" placeholder="Binance Transaction ID" style="margin:0; flex:2 1 180px;">
+                <input type="number" id="bn-usd" class="form-input" placeholder="USD $" style="margin:0; flex:1 1 90px;">
+                <button class="btn btn-primary" onclick="addBinanceCredit()" style="flex:none;"><i class="fas fa-check"></i> Confirm</button>
+            </div>
+        </div>
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:10px; font-weight:800;">রেট ও অ্যাডমিন যোগাযোগ</h4>
+            <div class="form-group"><label class="form-label">১ ডলার = কত টাকা (BDT)</label><input type="number" id="set-usd-rate" class="form-input" placeholder="120"></div>
+            <div class="form-group"><label class="form-label">Binance এডমিন যোগাযোগ লিংক (WhatsApp/Telegram)</label><input type="text" id="set-binance-contact" class="form-input" placeholder="https://wa.me/91XXXXXXXXXX"></div>
+            <button class="btn btn-primary" onclick="saveBinanceSettings()" style="width:100%;"><i class="fas fa-save"></i> সেভ করুন</button>
+        </div>
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:12px; font-weight:800;">Confirmed ID তালিকা</h4>
+            <div id="bn-list"></div>
+        </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="sec-settings" class="section">
+        <button class="back-nav" onclick="navTo('dashboard')"><i class="fas fa-chevron-left"></i> Back</button>
+
+        <div class="flat-card">
+            <h4 style="margin-bottom:16px; color:var(--primary); font-weight:800;">General Info</h4>
+            <div class="form-group"><label class="form-label">App Name</label><input type="text" id="set-app-name" class="form-input" placeholder="RH E-SPORTS"></div>
+            <div class="form-group"><label class="form-label">Logo URL</label><input type="text" id="set-app-logo" class="form-input" placeholder="https://..."></div>
+            <div class="form-group"><label class="form-label">Marquee Notice</label><textarea id="set-notice" class="form-input" rows="2"></textarea></div>
+            <div class="form-group"><label class="form-label">Startup Popup Text</label><textarea id="set-popup" class="form-input" rows="3"></textarea></div>
+            <div class="form-group">
+                <label class="form-label">Enable Popup</label>
+                <select id="set-show-popup" class="form-input"><option value="true">Yes</option><option value="false">No</option></select>
+            </div>
+        </div>
+
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:16px; color:var(--success); font-weight:800;">Payment Info</h4>
+            <div class="form-group"><label class="form-label">bKash Number</label><input type="number" id="set-bkash" class="form-input"></div>
+            <div class="form-group"><label class="form-label">Nagad Number</label><input type="number" id="set-nagad" class="form-input"></div>
+            <div class="form-group"><label class="form-label">Rocket Number</label><input type="number" id="set-rocket" class="form-input"></div>
+        </div>
+
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:16px; color:var(--info); font-weight:800;">Links</h4>
+            <div class="form-group"><label class="form-label">Support Link</label><input type="text" id="set-support" class="form-input"></div>
+            <div class="form-group"><label class="form-label">How to Add Money (Video)</label><input type="text" id="set-vid-add" class="form-input"></div>
+            <div class="form-group"><label class="form-label">How to Join Match (Video)</label><input type="text" id="set-vid-join" class="form-input"></div>
+            <div class="form-group"><label class="form-label">How to Get Room ID (Video)</label><input type="text" id="set-vid-room" class="form-input"></div>
+        </div>
+
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:16px; color:var(--primary); font-weight:800;">Support Links (অ্যাপে সাপোর্ট বাটন)</h4>
+            <div class="form-group"><label class="form-label">Telegram Support</label><input type="text" id="set-sup-tg" class="form-input" placeholder="https://t.me/..."></div>
+            <div class="form-group"><label class="form-label">WhatsApp Support</label><input type="text" id="set-sup-wa" class="form-input" placeholder="https://wa.me/8801..."></div>
+            <div class="form-group"><label class="form-label">IMO Support</label><input type="text" id="set-sup-imo" class="form-input" placeholder="https://imo.im/..."></div>
+        </div>
+
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:10px; color:var(--primary); font-weight:800;">Helper Admins</h4>
+            <div style="font-size:12px;color:var(--text-gray);margin-bottom:10px;line-height:1.7;">এখানে নাম ও ৪ ডিজিটের আলাদা PIN দিন। হেল্পার শুধু নিজের PIN দিয়ে ঢুকবে এবং শুধু Matches ও Create Match চালাতে পারবে। PIN শুধু আপনি বদলাতে পারবেন, Ban করলে সে আর ঢুকতে পারবে না।</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" id="helper-name" class="form-input" placeholder="হেল্পারের নাম" style="margin:0;flex:2 1 160px;"><input type="tel" inputmode="numeric" maxlength="4" id="helper-pin" class="form-input" placeholder="৪ ডিজিট PIN" style="margin:0;flex:1 1 100px;"><button class="btn btn-primary" onclick="addHelper()" style="flex:none;">Add</button></div>
+            <div id="helper-list" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:12px; color:var(--primary); font-weight:800;">Admin Logo</h4>
+            <img src="admin-logo.png" alt="" style="width:120px;height:120px;border-radius:24px;display:block;margin-bottom:12px;">
+            <a class="btn btn-primary" href="admin-logo.png" download="OMEGA-ADMIN-logo.png" style="display:inline-block;text-decoration:none;"><i class="fas fa-download"></i> Logo Download</a>
+        </div>
+
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:16px; color:var(--primary); font-weight:800;">Social Links (প্রোফাইলে দেখাবে)</h4>
+            <div class="form-group"><label class="form-label">Website</label><input type="text" id="set-website" class="form-input" placeholder="https://..."></div>
+            <div class="form-group"><label class="form-label">YouTube Channel</label><input type="text" id="set-youtube" class="form-input" placeholder="https://..."></div>
+            <div class="form-group"><label class="form-label">Facebook Page</label><input type="text" id="set-facebook" class="form-input" placeholder="https://..."></div>
+            <div class="form-group"><label class="form-label">Telegram Channel</label><input type="text" id="set-telegram" class="form-input" placeholder="https://t.me/..."></div>
+            <div class="form-group"><label class="form-label">WhatsApp</label><input type="text" id="set-whatsapp" class="form-input" placeholder="https://wa.me/..."></div>
+            <div style="font-size:12px;color:var(--text-gray);">Support লিংক ওপরের "Support Link" ঘর থেকে আসে।</div>
+        </div>
+
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:16px; color:var(--primary); font-weight:800;">App Download (APK)</h4>
+            <div class="form-group"><label class="form-label">APK Download Link</label><input type="text" id="set-apk" class="form-input" placeholder="https://.../omega.apk"></div>
+            <div style="font-size:12px;color:var(--text-gray);">এই লিংক বসালে ওয়েবসাইটে ডাউনলোড ব্যানার, পপআপ আর ল্যান্ডিং পেজের বাটন চালু হয়। অ্যাপের ভেতরে এগুলো দেখায় না।</div>
+        </div>
+
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:16px; color:var(--primary); font-weight:800;">Referral Bonus</h4>
+            <div class="form-group"><label class="form-label">Referral চালু</label>
+                <select id="set-ref-enabled" class="form-input"><option value="true">Yes</option><option value="false">No</option></select></div>
+            <div class="form-group"><label class="form-label">Bonus Amount (৳)</label><input type="number" id="set-ref-bonus" class="form-input" placeholder="10"></div>
+            <div class="form-group"><label class="form-label">Minimum First Deposit (৳)</label><input type="number" id="set-ref-min" class="form-input" placeholder="100"></div>
+        </div>
+
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:16px; color:var(--danger); font-weight:800;">Maintenance Mode</h4>
+            <div class="form-group"><label class="form-label">Maintenance চালু</label>
+                <select id="set-maint" class="form-input"><option value="false">Off</option><option value="true">On (সবার জন্য অ্যাপ বন্ধ)</option></select></div>
+            <div class="form-group"><label class="form-label">ইউজারদের জন্য বার্তা</label><textarea id="set-maint-text" class="form-input" rows="3" placeholder="আপডেট চলছে, কিছুক্ষণ পর আসুন।"></textarea></div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%; margin-top:20px; padding:16px; font-size:15px; border-radius:16px;" onclick="saveSettings()">
+            <i class="fas fa-save"></i> SAVE ALL SETTINGS
+        </button>
+    </section>
+
+    <!-- SLIDERS -->
+    <section id="sec-sliders" class="section">
+        <button class="back-nav" onclick="navTo('dashboard')"><i class="fas fa-chevron-left"></i> Back</button>
+        <div class="list-container" id="slider-list"></div>
+
+        <div class="flat-card" style="margin-top:16px;">
+            <h4 style="margin-bottom:14px; font-weight:800;">Add New Banner</h4>
+            <div class="form-group"><input type="text" id="new-slider-img" class="form-input" placeholder="Image URL"></div>
+            <div class="form-group"><input type="text" id="new-slider-link" class="form-input" placeholder="Link (Optional)"></div>
+            <button class="btn btn-primary" style="width:100%" onclick="addSlider()"><i class="fas fa-plus"></i> ADD BANNER</button>
+        </div>
+    </section>
+
+    <!-- NOTIFICATION -->
+    <section id="sec-notify" class="section">
+        <button class="back-nav" onclick="navTo('dashboard')"><i class="fas fa-chevron-left"></i> Back</button>
+        <div class="flat-card">
+            <div class="form-group"><label class="form-label">Notification Title</label><input type="text" id="notif-title" class="form-input"></div>
+            <div class="form-group"><label class="form-label">Message Body</label><textarea id="notif-body" class="form-input" rows="4"></textarea></div>
+            <button class="btn btn-primary" style="width:100%" onclick="sendNotification()"><i class="fas fa-paper-plane"></i> SEND NOTIFICATION (ফোনেও যাবে)</button>
+            <button class="btn btn-danger" style="width:100%; margin-top:10px; background:#0d9488;" onclick="pushTest()"><i class="fas fa-vial"></i> Push Test (কেন আসছে না দেখুন)</button>
+        </div>
+    </section>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script type="module">
+        import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue, push, update, remove, get, limitToLast, query } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+        import { getAuth, initializeAuth, inMemoryPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+        const firebaseConfig = {
+  apiKey: "AIzaSyCTEBKOf3pu9RcAKNHg4pDTDLoOC3ty3ik",
+  authDomain: "omega-esports-bd-375e8.firebaseapp.com",
+  databaseURL: "https://omega-esports-bd-375e8-default-rtdb.firebaseio.com",
+  projectId: "omega-esports-bd-375e8",
+  storageBucket: "omega-esports-bd-375e8.firebasestorage.app",
+  messagingSenderId: "684528508606",
+  appId: "1:684528508606:web:34d6a17d0609a8b41888ef"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        let allUsers = [];
+        let allCategories = [];
+        let allMatches = [];
+        const ADMIN_PIN = "2582";
+        const auth = initializeAuth(app, { persistence: inMemoryPersistence });
+        let role = null;          // 'owner' | 'helper'
+        let helperId = '';
+        const HELPER_SECTIONS = ['dashboard', 'matches'];
+        const PEPPER = 'omega-admin-v7';
+        const OWNER_EMAIL = 'omega-owner-k7q2@omega-esports-admin.com';
+        const DOMAIN = '@omega-esports-admin.com';
+        const sha = async (t) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(x => x.toString(16).padStart(2, '0')).join('');
+        // Every PIN turns into a hidden Firebase login (email + long password) so the database can tell admin from ordinary players.
+        async function credsFor(p) {
+            if (p === ADMIN_PIN) return { owner: true, email: OWNER_EMAIL, password: 'Om' + (await sha(PEPPER + '|owner|' + p)).slice(0, 30) };
+            const h = await sha(PEPPER + '|helper|' + p);
+            return { owner: false, id: h.slice(0, 20), email: 'h' + h.slice(0, 20) + DOMAIN, password: 'Hp' + h.slice(20, 50) };
+        }
+        const LOCK_KEY = 'adm_lock_until', FAIL_KEY = 'adm_fails';
+        const lsGet = (k) => { try { return Number(localStorage.getItem(k) || 0); } catch (e) { return 0; } };
+        const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch (e) {} };
+
+        function showGate(show) {
+            document.getElementById('gate').classList.toggle('hidden', !show);
+            document.getElementById('g-kick').style.display = show ? 'flex' : 'none';
+            document.getElementById('auth-overlay').style.display = show ? 'none' : 'flex';
+            if (show) {
+                const mins = Math.max(1, Math.ceil((lsGet(LOCK_KEY) - Date.now()) / 60000));
+                document.getElementById('g-lock').textContent = 'আবার চেষ্টা করা যাবে ' + mins + ' মিনিট পর।';
+            }
+        }
+        async function kick() {
+            lsSet(LOCK_KEY, Date.now() + 10 * 60 * 1000); lsSet(FAIL_KEY, 0);
+            try { await signOut(auth); } catch (e) {}
+            showGate(true);
+        }
+        function lockedNow() { return lsGet(LOCK_KEY) > Date.now(); }
+
+        function applyRole() {
+            document.body.classList.toggle('helper', role === 'helper');
+            document.querySelectorAll('.dash-item').forEach(d => {
+                const m = /navTo\('([a-z-]+)'\)/.exec(d.getAttribute('onclick') || '');
+                if (m && HELPER_SECTIONS.indexOf(m[1]) >= 0) d.setAttribute('data-helper', '1');
+            });
+        }
+
+        // --- PIN LOGIN ---
+        let pin = '', pinBusy = false;
+        function openPanel() {
+            document.getElementById('auth-overlay').style.display = 'none';
+            lsSet(FAIL_KEY, 0);
+            applyRole();
+            initAdmin();
+        }
+        async function wrongPin() {
+            const n = lsGet(FAIL_KEY) + 1; lsSet(FAIL_KEY, n);
+            try { await signOut(auth); } catch (e) {}
+            if (n >= 3) return kick();
+            Swal.fire({ icon: 'error', title: 'ভুল PIN', text: (3 - n) + 'বার ভুল হলে বের করে দেওয়া হবে।', timer: 1800, showConfirmButton: false });
+        }
+        async function checkPin(entered) {
+            if (lockedNow()) return showGate(true);
+            const c = await credsFor(entered);
+            try {
+                try { await signInWithEmailAndPassword(auth, c.email, c.password); }
+                catch (e) {
+                    const noUser = e.code === 'auth/user-not-found' || e.code === 'auth/invalid-credential' || e.code === 'auth/invalid-login-credentials' || e.code === 'auth/wrong-password';
+                    if (!noUser) throw e;
+                    if (!c.owner) return wrongPin();
+                    // first ever use of the main PIN creates the owner account
+                    try { await createUserWithEmailAndPassword(auth, c.email, c.password); }
+                    catch (e2) { throw e2.code === 'auth/email-already-in-use' ? Object.assign(new Error('owner-taken'), { code: 'owner-taken' }) : e2; }
+                }
+                if (c.owner) { role = 'owner'; return openPanel(); }
+                const h = (await get(ref(db, 'admin_config/helpers/' + c.id))).val();
+                if (!h || h.banned) return wrongPin();
+                role = 'helper'; helperId = c.id;
+                openPanel();
+            } catch (e) {
+                console.warn(e);
+                const msg = e.code === 'auth/operation-not-allowed' ? 'Firebase → Authentication → Sign-in method-এ Email/Password চালু করুন।'
+                    : e.code === 'owner-taken' ? 'অ্যাডমিন অ্যাকাউন্টটি অন্য কেউ আগে খুলে ফেলেছে। Firebase → Authentication → Users থেকে ওই অ্যাকাউন্ট মুছে আবার PIN দিন।'
+                    : e.code === 'auth/too-many-requests' ? 'অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পর আবার দিন।'
+                    : /permission/i.test(e.message || '') ? 'Realtime Database Rules Publish করা হয়নি।'
+                    : (e.message || 'অজানা সমস্যা');
+                Swal.fire({ icon: 'error', title: 'ঢোকা যায়নি', html: '<div style="font-size:14px">' + msg + '</div><small style="color:#94a3b8">' + (e.code || '') + '</small>' });
+            }
+        }
+        window.typePin = (n) => {
+            if (pinBusy || pin.length >= 4) return;
+            pin += n; updateDots();
+            if (pin.length < 4) return;
+            const entered = pin; pinBusy = true;
+            setTimeout(async () => { pin = ''; updateDots(); try { await checkPin(entered); } finally { pinBusy = false; } }, 200);
+        };
+        window.delPin = () => { pin = pin.slice(0, -1); updateDots(); };
+
+        function updateDots() {
+            document.querySelectorAll('.dot').forEach((d, i) => {
+                if (i < pin.length) d.classList.add('filled');
+                else d.classList.remove('filled');
+            });
+        }
+        showGate(lockedNow());
+
+        window.adminLogout = async () => { try { await signOut(auth); } catch (e) {} location.reload(); };
+
+        // --- NAVIGATION ---
+        window.navTo = (id) => {
+            if (role === 'helper' && HELPER_SECTIONS.indexOf(id) < 0) return Swal.fire({ icon: 'error', title: 'অনুমতি নেই', text: 'অ্যাডমিন ছাড়া এখানে কেউ ঢুকতে পারবে না।' });
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`sec-${id}`).classList.add('active');
+        };
+
+        // --- INIT ---
+        function initAdmin() {
+            onValue(ref(db, 'users'), s => {
+                const d = s.val();
+                if(d) {
+                    allUsers = Object.entries(d).map(([k,v]) => ({uid:k, ...v}));
+                    document.getElementById('stat-users').innerText = allUsers.length;
+                    renderUsers(allUsers);
+                }
+            });
+
+            loadCategories();
+            loadMatches();
+            loadWithdrawals();
+            loadSettings();
+            loadSliders();
+            if (role === 'owner') { loadSmsInbox(); loadSmsKeys(); loadHelpers(); loadBinance(); }
+
+            onValue(ref(db, 'withdraw_requests'), s => {
+                const d = s.val();
+                if(d) {
+                    const pending = Object.entries(d).filter(([k, req]) => req.status === 'pending');
+                    const badge = document.getElementById('withdraw-badge');
+                    if(pending.length > 0) { badge.innerText = pending.length; badge.style.display = 'flex'; }
+                    else { badge.style.display = 'none'; }
+                }
+            });
+        }
+
+        // --- WITHDRAWALS ---
+        function loadWithdrawals() {
+            onValue(ref(db, 'withdraw_requests'), s => {
+                const list = document.getElementById('withdraw-list');
+                const d = s.val();
+                if(!d) return list.innerHTML = "<div style='text-align:center; padding:40px; color:var(--text-gray);'>No requests found</div>";
+
+                const pendings = Object.entries(d).filter(([k, req]) => req.status === 'pending');
+                const processed = Object.entries(d).filter(([k, req]) => req.status !== 'pending');
+
+                let html = "";
+
+                if(pendings.length > 0) {
+                    html += `<div style="margin-bottom:12px; color:var(--warning); font-weight:700; font-size:14px;"><i class="fas fa-clock"></i> Pending (${pendings.length})</div>`;
+                    pendings.sort((a, b) => new Date(b[1].timestamp) - new Date(a[1].timestamp));
+                    pendings.forEach(([reqId, req]) => { html += createWithdrawCard(reqId, req, 'pending'); });
+                }
+
+                if(processed.length > 0) {
+                    html += `<div style="margin:16px 0 12px; color:var(--text-gray); font-weight:700; font-size:13px;"><i class="fas fa-check-circle"></i> Processed</div>`;
+                    processed.sort((a, b) => new Date(b[1].timestamp) - new Date(a[1].timestamp));
+                    processed.slice(0, 20).forEach(([reqId, req]) => { html += createWithdrawCard(reqId, req, req.status); });
+                }
+
+                list.innerHTML = html || "<div style='text-align:center; padding:40px; color:var(--text-gray);'>No requests</div>";
+            });
+        }
+
+        function createWithdrawCard(reqId, req, status) {
+            const tagClass = status === 'pending' ? 'tag-yellow' : (status === 'approved' ? 'tag-green' : 'tag-danger');
+            const tagText = status === 'pending' ? 'PENDING' : (status === 'approved' ? 'APPROVED' : 'REJECTED');
+
+            let actions = '';
+            if(status === 'pending') {
+                actions = `
+                    <div class="fc-actions">
+                        <button class="btn btn-success" onclick="approveWithdraw('${reqId}', '${req.userId}', ${req.amount})"><i class="fas fa-check"></i> Approve</button>
+                        <button class="btn btn-danger" onclick="rejectWithdraw('${reqId}', '${req.userId}', ${req.amount})"><i class="fas fa-times"></i> Reject</button>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="flat-card">
+                    <div class="fc-header">
+                        <div class="fc-title">৳${req.amount}${req.usd ? ` <span style="color:#ca8a04;">($${req.usd})</span>` : ''}</div>
+                        <div class="fc-tag ${tagClass}">${tagText}</div>
+                    </div>
+                    <div class="fc-detail"><span>User:</span> <span class="fc-value">${req.userName || req.userEmail || req.userId}</span></div>
+                    <div class="fc-detail"><span>Method:</span> <span class="fc-value">${req.method}</span></div>
+                    <div class="fc-detail"><span>Number:</span> <span class="fc-value">${req.mobileNumber}</span></div>
+                    <div class="fc-detail"><span>Date:</span> ${req.timestamp}</div>
+                    ${actions}
+                </div>
+            `;
+        }
+
+        window.approveWithdraw = async (reqId, userId, amount) => {
+            const result = await Swal.fire({ title: 'Approve?', text: `Approve ${amount} TK?`, icon: 'question', showCancelButton: true, confirmButtonText: 'Yes' });
+            if(result.isConfirmed) {
+                await update(ref(db, `withdraw_requests/${reqId}`), { status: 'approved', processedAt: new Date().toLocaleString() });
+                const txId = push(ref(db, 'transactions/' + userId)).key;
+                await set(ref(db, 'transactions/' + userId + '/' + txId), { type: 'Withdraw', amount: amount, status: 'Success', date: new Date().toLocaleString() });
+                Swal.fire({ icon: 'success', title: 'Approved!', timer: 1500, showConfirmButton: false });
+            }
+        };
+
+        window.rejectWithdraw = async (reqId, userId, amount) => {
+            const result = await Swal.fire({ title: 'Reject?', text: `Refund ${amount} TK?`, icon: 'warning', showCancelButton: true, confirmButtonText: 'Yes' });
+            if(result.isConfirmed) {
+                const userSnap = await get(ref(db, `users/${userId}`));
+                const user = userSnap.val();
+                await update(ref(db, `users/${userId}`), { winning: (user.winning || 0) + amount });
+                await update(ref(db, `withdraw_requests/${reqId}`), { status: 'rejected', processedAt: new Date().toLocaleString() });
+                const txId = push(ref(db, 'transactions/' + userId)).key;
+                await set(ref(db, 'transactions/' + userId + '/' + txId), { type: 'Withdraw Rejected (Refund)', amount: amount, status: 'Refunded', date: new Date().toLocaleString() });
+                Swal.fire({ icon: 'success', title: 'Refunded', timer: 1500, showConfirmButton: false });
+            }
+        };
+
+        // --- CATEGORIES ---
+        function loadCategories() {
+            onValue(ref(db, 'categories'), s => {
+                const list = document.getElementById('category-list');
+                list.innerHTML = "";
+                const d = s.val();
+                allCategories = [];
+                if(!d) return list.innerHTML = "<div style='text-align:center;color:var(--text-gray);padding:40px;'>No categories</div>";
+
+                Object.entries(d).forEach(([key, c]) => {
+                    allCategories.push({id: key, name: c.name});
+                    list.innerHTML += `
+                    <div class="flat-card">
+                        <div class="cat-card-row">
+                            <img src="${c.img}" class="cat-img">
+                            <div class="cat-info"><div class="fc-title">${c.name}</div></div>
+                            <div class="cat-actions">
+                                <button class="btn btn-primary" style="padding:8px 12px;" onclick="editCategory('${key}')"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger" style="padding:8px 12px;" onclick="deleteCategory('${key}')"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+            });
+        }
+
+        window.addCategory = async () => {
+            const { value: formValues } = await Swal.fire({
+                title: 'Add Category',
+                html: `<input id="cat-name" class="swal2-input" placeholder="Name"><input id="cat-img" class="swal2-input" placeholder="Image URL">`,
+                confirmButtonText: 'Add',
+                preConfirm: () => ({ name: document.getElementById('cat-name').value, img: document.getElementById('cat-img').value })
+            });
+            if (formValues) { push(ref(db, 'categories'), formValues); Swal.fire({icon:'success', title:'Added', timer:1000, showConfirmButton:false}); }
+        };
+
+        window.editCategory = async (key) => {
+            const snap = await get(ref(db, `categories/${key}`));
+            const cat = snap.val();
+            const { value: formValues } = await Swal.fire({
+                title: 'Edit Category',
+                html: `<input id="cat-name" class="swal2-input" value="${cat.name}"><input id="cat-img" class="swal2-input" value="${cat.img}">`,
+                confirmButtonText: 'Update',
+                preConfirm: () => ({ name: document.getElementById('cat-name').value, img: document.getElementById('cat-img').value })
+            });
+            if (formValues) { update(ref(db, `categories/${key}`), formValues); Swal.fire({icon:'success', title:'Updated', timer:1000, showConfirmButton:false}); }
+        };
+
+        window.deleteCategory = (key) => {
+            Swal.fire({ title: 'Delete?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Yes' }).then((r) => {
+                if(r.isConfirmed) remove(ref(db, `categories/${key}`));
+            });
+        };
+
+        // --- MATCHES ---
+        function loadMatches() {
+            onValue(ref(db, 'matches'), s => {
+                const list = document.getElementById('match-list');
+                list.innerHTML = "";
+                const d = s.val();
+                allMatches = [];
+                if(!d) return list.innerHTML = "<div style='text-align:center;color:var(--text-gray);padding:40px;'>No matches</div>";
+
+                Object.entries(d).reverse().forEach(([key, m]) => {
+                    allMatches.push({id: key, ...m});
+                    let tagClass = m.status === 'Upcoming' ? 'tag-yellow' : (m.status === 'Ongoing' ? 'tag-blue' : 'tag-green');
+                    list.innerHTML += `
+                    <div class="flat-card">
+                        <div class="fc-header"><div class="fc-title">${m.title}</div><div class="fc-tag ${tagClass}">${m.status}</div></div>
+                        <div class="fc-detail"><span>Time:</span> <span class="fc-value">${m.time}</span></div>
+                        <div class="fc-detail"><span>Entry/Prize:</span> <span style="color:var(--success); font-weight:700;">৳${m.entry} / ৳${m.total_prize}</span></div>
+                        <div class="fc-detail"><span>Joined:</span> <span style="color:var(--warning); font-weight:700;">${m.joined || 0}/${m.total}</span></div>
+                        <div class="fc-actions">
+                            <button class="btn btn-primary" onclick="editMatch('${key}')"><i class="fas fa-cog"></i> Manage</button>
+                            <button class="btn btn-danger" onclick="deleteMatch('${key}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>`;
+                });
+            });
+        }
+
+        const mf = (id, label, html) => `<div style="text-align:left;margin-top:8px;"><label style="font-size:12px;font-weight:700;color:#475569;">${label}</label>${html}</div>`;
+        function matchFormHtml(m, isEdit) {
+            m = m || {};
+            const d = m.timestamp ? new Date(m.timestamp) : null;
+            const pad = n => String(n).padStart(2, '0');
+            const dateV = d ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : '';
+            const timeV = d ? `${pad(d.getHours())}:${pad(d.getMinutes())}` : '';
+            const catOptions = allCategories.length ? allCategories.map(c => `<option value="${c.id}" ${m.categoryId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('') : '<option disabled>No categories</option>';
+            const sel = (arr, v) => arr.map(x => `<option ${v === x ? 'selected' : ''}>${x}</option>`).join('');
+            const inp = (id, v, type, ph) => `<input id="${id}" type="${type || 'text'}" class="swal2-input" style="margin:4px 0;width:100%;" value="${esc(v == null ? '' : v)}" placeholder="${ph || ''}">`;
+            return `<div style="max-height:62vh;overflow:auto;padding:0 4px;">
+                ${mf('', 'Match Title (নাম)', inp('mf-title', m.title))}
+                <div style="display:flex;gap:8px;">${mf('', 'Date', inp('mf-date', dateV, 'date'))}${mf('', 'Time', inp('mf-time', timeV, 'time'))}</div>
+                <div style="display:flex;gap:8px;">${mf('', 'Type', `<select id="mf-type" class="swal2-select" style="margin:4px 0;width:100%;">${sel(['Solo', 'Duo', 'Squad', 'Custom'], m.type)}</select>`)}${mf('', 'Map', inp('mf-map', m.map, 'text', 'Bermuda'))}</div>
+                <div style="display:flex;gap:8px;">${mf('', 'Entry Fee (৳)', inp('mf-entry', m.entry, 'number'))}${mf('', 'Total Prize Money (৳)', inp('mf-prize', m.total_prize, 'number'))}</div>
+                <div style="display:flex;gap:8px;">${mf('', 'Per Kill (৳)', inp('mf-kill', m.per_kill, 'number'))}${mf('', 'Total Slots', inp('mf-total', m.total, 'number'))}</div>
+                ${mf('', 'Category', `<select id="mf-cat" class="swal2-select" style="margin:4px 0;width:100%;">${catOptions}</select>`)}
+                ${mf('', 'Status', `<select id="mf-status" class="swal2-select" style="margin:4px 0;width:100%;">${sel(['Upcoming', 'Ongoing', 'Finished'], m.status || 'Upcoming')}</select>`)}
+                <div style="display:flex;gap:8px;">${mf('', 'Room ID', inp('mf-room', m.room_id))}${mf('', 'Room Password', inp('mf-pass', m.room_pass))}</div>
+                ${mf('', 'Prize Details (যেমন: 1st ৳200, 2nd ৳100…)', `<textarea id="mf-prize-desc" class="swal2-textarea" style="margin:4px 0;width:100%;height:70px;">${esc(m.prize_desc || '')}</textarea>`)}
+                ${mf('', 'Rules (প্রতি লাইনে একটা)', `<textarea id="mf-rules" class="swal2-textarea" style="margin:4px 0;width:100%;height:70px;">${esc(m.rules || '')}</textarea>`)}
+                <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;"><input type="checkbox" id="mf-notify"> প্লেয়ারদের ফোনে নোটিফিকেশন পাঠান${isEdit ? ' (রুম আইডি দেওয়ার পর)' : ''}</label>
+            </div>`;
+        }
+        function readMatchForm(old) {
+            const v = id => document.getElementById(id).value;
+            const date = v('mf-date'), time = v('mf-time'), catId = v('mf-cat');
+            if (!date || !time || catId === 'No categories') { Swal.showValidationMessage('Date, Time আর Category দিন'); return false; }
+            const dObj = new Date(`${date}T${time}`);
+            const n = (id, d) => { const x = parseFloat(v(id)); return isFinite(x) ? x : d; };
+            return {
+                data: {
+                    title: v('mf-title').trim() || 'Match', time: dObj.toLocaleString(), timestamp: dObj.getTime(),
+                    type: v('mf-type'), map: v('mf-map').trim() || 'Bermuda',
+                    entry: n('mf-entry', 0), total_prize: n('mf-prize', 0), per_kill: n('mf-kill', 0), total: n('mf-total', 48),
+                    categoryId: catId, status: v('mf-status'), room_id: v('mf-room').trim(), room_pass: v('mf-pass').trim(),
+                    prize_desc: v('mf-prize-desc').trim(), rules: v('mf-rules').trim()
+                },
+                notify: document.getElementById('mf-notify').checked
+            };
+        }
+        function notifyPlayers(m, text) { push(ref(db, 'notifications'), { title: m.title, body: text, ts: Date.now(), time: new Date().toLocaleString() }); }
+
+        window.createMatchPopup = async () => {
+            const r = await Swal.fire({ title: 'Create Match', width: 640, html: matchFormHtml(null, false), confirmButtonText: 'Create', showCancelButton: true, preConfirm: () => readMatchForm() });
+            if (!r.isConfirmed || !r.value) return;
+            await push(ref(db, 'matches'), { ...r.value.data, joined: 0 });
+            if (r.value.notify) notifyPlayers(r.value.data, 'নতুন ম্যাচ যোগ হয়েছে। এখনই জয়েন করুন!');
+            Swal.fire({ icon: 'success', title: 'Created', timer: 1500, showConfirmButton: false });
+        };
+
+        window.deleteMatch = (key) => {
+            Swal.fire({ title: 'Delete?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Yes' }).then((r) => {
+                if(r.isConfirmed) remove(ref(db, `matches/${key}`));
+            });
+        };
+
+        window.editMatch = async (key) => {
+            const m = (await get(ref(db, `matches/${key}`))).val();
+            if (!m) return;
+            const r = await Swal.fire({ title: 'Manage Match', width: 640, html: matchFormHtml(m, true), confirmButtonText: 'Update', showCancelButton: true, preConfirm: () => readMatchForm(m) });
+            if (!r.isConfirmed || !r.value) return;
+            await update(ref(db, `matches/${key}`), r.value.data);
+            if (r.value.notify) notifyPlayers(r.value.data, r.value.data.room_id ? 'রুম আইডি ও পাসওয়ার্ড দেওয়া হয়েছে। অ্যাপে দেখুন।' : 'ম্যাচের তথ্য আপডেট হয়েছে।');
+            Swal.fire({ icon: 'success', title: 'Updated', timer: 1500, showConfirmButton: false });
+        };
+
+        // --- USERS ---
+        function renderUsers(users) {
+            const list = document.getElementById('user-list');
+            list.innerHTML = "";
+            if(users.length === 0) return list.innerHTML = "<div style='text-align:center; padding:40px; color:var(--text-gray);'>No users</div>";
+            users.forEach(u => {
+                list.innerHTML += `
+                <div class="flat-card">
+                    <div class="fc-header"><div class="fc-title">${u.username || 'User'}${u.banned ? ' <span style="background:#ef4444;color:#fff;font-size:10px;padding:2px 7px;border-radius:8px;margin-left:6px;">BANNED</span>' : ''}</div><div style="font-size:11px; color:var(--text-gray);">${u.uid ? u.uid.slice(0,6) : ''}</div></div>
+                    <div class="fc-detail"><span>Email:</span> ${u.email || 'N/A'}</div>
+                    <div class="fc-detail"><span>Country:</span> <b>${u.country === 'IN' ? '🇮🇳 India' : '🇧🇩 Bangladesh'}</b> ${role === 'owner' ? `<button class="btn btn-primary" style="padding:3px 9px;font-size:11px;margin-left:8px;" onclick="toggleCountry('${u.uid}','${u.country === 'IN' ? 'IN' : 'BD'}')">বদলান</button>` : ''}</div>
+                    ${role === 'owner' ? `<button class="btn btn-danger" style="width:100%; margin-top:8px;" onclick="clearUserPics('${u.uid}')"><i class="fas fa-image"></i> ছবি/ব্যানার সরান</button>` : ''}
+                    <div style="display:flex; gap:12px; margin-top:10px; background:#f8fafc; padding:10px; border-radius:12px;">
+                        <div style="flex:1; text-align:center;"><div style="font-size:10px; color:var(--text-gray);">Deposit</div><div style="color:var(--success); font-weight:bold;">৳${u.deposit || 0}</div></div>
+                        <div style="flex:1; text-align:center;"><div style="font-size:10px; color:var(--text-gray);">Winning</div><div style="color:var(--warning); font-weight:bold;">৳${u.winning || 0}</div></div>
+                    </div>
+                    <button class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="editUserBalance('${u.uid}', ${u.deposit || 0}, ${u.winning || 0})"><i class="fas fa-edit"></i> Edit Balance</button>
+                    <button class="btn ${u.banned ? 'btn-success' : 'btn-danger'}" style="width:100%; margin-top:8px;" onclick="toggleBan('${u.uid}')"><i class="fas ${u.banned ? 'fa-unlock' : 'fa-ban'}"></i> ${u.banned ? 'Unban' : 'Ban User'}</button>
+                </div>`;
+            });
+        }
+
+        window.toggleCountry = async (uid, cur) => {
+            if (role !== 'owner') return;
+            const to = cur === 'IN' ? 'BD' : 'IN';
+            const r = await Swal.fire({ icon: 'question', title: 'দেশ বদলাবেন?', text: to === 'IN' ? 'ইন্ডিয়া করলে প্লেয়ার হিন্দি ও ডলার দেখবে।' : 'বাংলাদেশ করলে প্লেয়ার টাকা ও আগের ভাষা দেখবে।', showCancelButton: true, confirmButtonText: 'হ্যাঁ' });
+            if (r.isConfirmed) await update(ref(db, 'users/' + uid), { country: to });
+        };
+        window.clearUserPics = async (uid) => {
+            if (role !== 'owner') return;
+            const r = await Swal.fire({ icon: 'warning', title: 'এই ইউজারের ছবি ও ব্যানার সরাবেন?', showCancelButton: true, confirmButtonText: 'সরান' });
+            if (r.isConfirmed) { await update(ref(db, 'users/' + uid), { photo: null }); await remove(ref(db, 'user_banners/' + uid)); }
+        };
+
+        window.filterUsers = () => {
+            const q = document.getElementById('user-search').value.toLowerCase();
+            const filtered = allUsers.filter(u => (u.username && u.username.toLowerCase().includes(q)) || (u.email && u.email.toLowerCase().includes(q)) || (u.uid && u.uid.toLowerCase().includes(q)));
+            renderUsers(filtered);
+        };
+
+        window.editUserBalance = async (uid, dep, win) => {
+            const { value: formValues } = await Swal.fire({
+                title: 'Adjust Balance',
+                html: `<input id="bal-dep" type="number" class="swal2-input" value="${dep}" placeholder="Deposit"><input id="bal-win" type="number" class="swal2-input" value="${win}" placeholder="Winning">`,
+                confirmButtonText: 'Save',
+                preConfirm: () => ({ deposit: parseInt(document.getElementById('bal-dep').value) || 0, winning: parseInt(document.getElementById('bal-win').value) || 0 })
+            });
+            if (formValues) { update(ref(db, `users/${uid}`), formValues); Swal.fire({icon:'success', title:'Updated', timer:1000, showConfirmButton:false}); }
+        };
+
+        window.toggleBan = async (uid) => {
+            const u = allUsers.find(x => x.uid === uid); if (!u) return;
+            if (u.banned) {
+                await update(ref(db, 'users/' + uid), { banned: false });
+                if (u.deviceId) await remove(ref(db, 'banned_devices/' + u.deviceId));
+                return Swal.fire({ icon: 'success', title: 'Unbanned', timer: 1100, showConfirmButton: false });
+            }
+            const r = await Swal.fire({ icon: 'warning', title: 'এই ইউজারকে ব্যান করবেন?',
+                html: '<label style="display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;"><input type="checkbox" id="ban-dev" checked> তার ডিভাইসও ব্লক করুন</label>',
+                showCancelButton: true, confirmButtonText: 'Ban', preConfirm: () => document.getElementById('ban-dev').checked });
+            if (!r.isConfirmed) return;
+            await update(ref(db, 'users/' + uid), { banned: true });
+            if (r.value && u.deviceId) await set(ref(db, 'banned_devices/' + u.deviceId), true);
+            Swal.fire({ icon: 'success', title: 'Banned' + (r.value && u.deviceId ? ' + Device Blocked' : ''), timer: 1300, showConfirmButton: false });
+        };
+
+        // --- HELPERS ---
+        async function makeHelperLogin(p) {
+            const c = await credsFor(p);
+            const sec = initializeApp(firebaseConfig, 'sec' + Date.now());
+            try { await createUserWithEmailAndPassword(getAuth(sec), c.email, c.password); }
+            catch (e) { if (e.code !== 'auth/email-already-in-use') throw e; }
+            finally { try { await deleteApp(sec); } catch (e) {} }
+            return c.id;
+        }
+        window.addHelper = async () => {
+            if (role !== 'owner') return;
+            const name = document.getElementById('helper-name').value.trim();
+            const p = document.getElementById('helper-pin').value.trim();
+            if (!name) return Swal.fire({ icon: 'warning', title: 'হেল্পারের নাম দিন' });
+            if (!/^\d{4}$/.test(p)) return Swal.fire({ icon: 'warning', title: '৪ ডিজিটের PIN দিন' });
+            if (p === ADMIN_PIN) return Swal.fire({ icon: 'warning', title: 'মেইন PIN ছাড়া অন্য PIN দিন' });
+            const id = (await credsFor(p)).id;
+            if ((await get(ref(db, 'admin_config/helpers/' + id))).exists()) return Swal.fire({ icon: 'warning', title: 'এই PIN আরেকজনের আছে', text: 'অন্য PIN দিন।' });
+            try { await makeHelperLogin(p); } catch (e) { return Swal.fire({ icon: 'error', title: 'হেল্পার বানানো যায়নি', text: e.code || e.message }); }
+            await set(ref(db, 'admin_config/helpers/' + id), { name, banned: false, at: Date.now() });
+            document.getElementById('helper-name').value = ''; document.getElementById('helper-pin').value = '';
+            Swal.fire({ icon: 'success', title: 'হেল্পার যোগ হয়েছে', timer: 1200, showConfirmButton: false });
+        };
+        window.removeHelper = async (k) => {
+            if (role !== 'owner') return;
+            const r = await Swal.fire({ icon: 'warning', title: 'হেল্পার মুছবেন?', showCancelButton: true, confirmButtonText: 'মুছুন', cancelButtonText: 'না' });
+            if (r.isConfirmed) await remove(ref(db, 'admin_config/helpers/' + k));
+        };
+        window.banHelper = async (k, v) => { if (role === 'owner') await update(ref(db, 'admin_config/helpers/' + k), { banned: !!v }); };
+        window.changeHelperPin = async (k) => {
+            if (role !== 'owner') return;
+            const old = (await get(ref(db, 'admin_config/helpers/' + k))).val(); if (!old) return;
+            const r = await Swal.fire({ title: 'নতুন PIN', text: old.name, input: 'tel', inputAttributes: { maxlength: 4, inputmode: 'numeric' }, showCancelButton: true, confirmButtonText: 'সেভ',
+                inputValidator: v => (!/^\d{4}$/.test(v || '') ? '৪ ডিজিটের সংখ্যা দিন' : (v === ADMIN_PIN ? 'মেইন PIN ছাড়া অন্য PIN দিন' : null)) });
+            if (!r.isConfirmed) return;
+            const id = (await credsFor(r.value)).id;
+            if ((await get(ref(db, 'admin_config/helpers/' + id))).exists()) return Swal.fire({ icon: 'warning', title: 'এই PIN আরেকজনের আছে' });
+            try { await makeHelperLogin(r.value); } catch (e) { return Swal.fire({ icon: 'error', title: 'PIN বদলানো যায়নি', text: e.code || e.message }); }
+            await set(ref(db, 'admin_config/helpers/' + id), { name: old.name, banned: !!old.banned, at: Date.now() });
+            await remove(ref(db, 'admin_config/helpers/' + k));
+            Swal.fire({ icon: 'success', title: 'PIN বদলেছে', timer: 1200, showConfirmButton: false });
+        };
+        function loadHelpers() {
+            onValue(ref(db, 'admin_config/helpers'), s => {
+                const rows = Object.entries(s.val() || {});
+                document.getElementById('helper-list').innerHTML = rows.length ? rows.map(([k, h]) => `
+                    <div style="border-bottom:1px solid #eee;padding:10px 0;font-size:13px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><b style="word-break:break-all;">${esc(h.name || 'Helper')}</b><span style="font-size:11px;font-weight:700;color:${h.banned ? '#dc2626' : '#16a34a'};">${h.banned ? 'BANNED' : 'ACTIVE'}</span></div>
+                        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+                            <button class="btn btn-primary" onclick="changeHelperPin('${k}')" style="padding:6px 10px;font-size:12px;"><i class="fas fa-key"></i> PIN</button>
+                            <button class="btn btn-danger" onclick="banHelper('${k}', ${h.banned ? 'false' : 'true'})" style="padding:6px 10px;font-size:12px;">${h.banned ? 'Unban' : 'Ban'}</button>
+                            <button class="btn btn-danger" onclick="removeHelper('${k}')" style="padding:6px 10px;font-size:12px;"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>`).join('') : "<div style='color:#64748b;font-size:13px;'>কোনো হেল্পার নেই।</div>";
+            });
+        }
+
+        // --- SMS READER KEYS ---
+        const rnd = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n))).map(x => x.toString(16).padStart(2, '0')).join('');
+        let smsKeysCache = {}, lastSmsAt = 0;
+        function renderSmsStatus() {
+            const keys = Object.values(smsKeysCache), last = Math.max(lastSmsAt, ...keys.map(k => k.lastUsed || 0), 0);
+            const el = document.getElementById('sms-status'); if (!el) return;
+            if (!keys.length) { el.innerHTML = '<span style="color:#dc2626;">● এখনো কোনো Key নেই। নিচে "নতুন Key" দিন।</span>'; return; }
+            const ago = last ? Math.floor((Date.now() - last) / 60000) : -1;
+            el.innerHTML = last ? `<span style="color:${ago < 180 ? '#16a34a' : '#d97706'};">● শেষ SMS: ${ago < 1 ? 'এইমাত্র' : ago + ' মিনিট আগে'} (${new Date(last).toLocaleString()})</span>` : '<span style="color:#d97706;">● এখনো কোনো SMS আসেনি</span>';
+        }
+        const dbErr = (e) => (/permission/i.test(e && e.message || '') ? 'Firebase Rules এখনো নতুন করে Publish করা হয়নি (permission denied)। Realtime Database → Rules-এ omega-rules-v9-final.json বসিয়ে Publish করুন।' : ((e && e.message) || 'অজানা সমস্যা'));
+        window.addSmsKey = async () => {
+            if (role !== 'owner') return Swal.fire({ icon: 'error', title: 'অনুমতি নেই', text: 'শুধু মালিক Key বানাতে পারবে। মেইন PIN 2582 দিয়ে ঢুকুন।' });
+            const name = document.getElementById('sms-key-name').value.trim() || 'Phone';
+            try {
+                const key = 'OM-' + rnd(16).toUpperCase();
+                await push(ref(db, 'sms_keys'), { name, key, active: true, createdAt: Date.now() });
+                document.getElementById('sms-key-name').value = '';
+                Swal.fire({ icon: 'success', title: 'Key তৈরি হয়েছে', html: '<div style="font-size:13px;word-break:break-all;background:#f1f5f9;padding:10px;border-radius:8px;user-select:all;">' + esc(key) + '</div><div style="font-size:12px;color:#64748b;margin-top:8px;">এই Key ও আপনার সার্ভারের ঠিকানা SMS অ্যাপে বসান।</div>' });
+            } catch (e) { Swal.fire({ icon: 'error', title: 'Key তৈরি হয়নি', text: dbErr(e) }); }
+        };
+        window.copySmsKey = async (k) => { try { await navigator.clipboard.writeText(k); } catch (e) {} Swal.fire({ icon: 'success', title: 'Key কপি হয়েছে', timer: 1200, showConfirmButton: false }); };
+        window.copySmsUrl = async (k) => {
+            const url = location.origin + '/api/sms-webhook?key=' + k;
+            try { await navigator.clipboard.writeText(url); } catch (e) {}
+            Swal.fire({ icon: 'success', title: 'URL কপি হয়েছে', html: '<div style="font-size:11px;word-break:break-all;color:#475569;">' + esc(url) + '</div>' });
+        };
+        window.toggleSmsKey = async (id, v) => { if (role === 'owner') await update(ref(db, 'sms_keys/' + id), { active: !!v }); };
+        window.deleteSmsKey = async (id) => {
+            if (role !== 'owner') return;
+            const r = await Swal.fire({ icon: 'warning', title: 'এই Key মুছবেন?', text: 'ওই ফোন থেকে SMS আসা বন্ধ হয়ে যাবে।', showCancelButton: true, confirmButtonText: 'মুছুন' });
+            if (r.isConfirmed) await remove(ref(db, 'sms_keys/' + id));
+        };
+        function loadSmsKeys() {
+            onValue(ref(db, 'sms_keys'), s => {
+                smsKeysCache = s.val() || {};
+                const rows = Object.entries(smsKeysCache);
+                document.getElementById('sms-key-list').innerHTML = rows.length ? rows.map(([id, k]) => `
+                    <div style="border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;">
+                        <div style="display:flex;justify-content:space-between;gap:8px;"><b>${esc(k.name)}</b><span style="font-size:11px;font-weight:700;color:${k.active === false ? '#dc2626' : '#16a34a'};">${k.active === false ? 'DISABLED' : 'ACTIVE'}</span></div>
+                        <div style="font-size:12px;color:#64748b;margin-top:2px;">Key: ${esc(String(k.key).slice(0, 7))}••••••••${esc(String(k.key).slice(-4))}${k.lastUsed ? ' • শেষ ব্যবহার: ' + new Date(k.lastUsed).toLocaleString() : ''}</div>
+                        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+                            <button class="btn btn-primary" style="padding:6px 10px;font-size:12px;" onclick="copySmsKey('${esc(k.key)}')"><i class="fas fa-copy"></i> Key কপি</button>
+                            <button class="btn btn-primary" style="padding:6px 10px;font-size:12px;background:#0d9488;" onclick="copySmsUrl('${esc(k.key)}')"><i class="fas fa-link"></i> URL কপি</button>
+                            <button class="btn btn-danger" style="padding:6px 10px;font-size:12px;" onclick="toggleSmsKey('${id}', ${k.active === false ? 'true' : 'false'})">${k.active === false ? 'Enable' : 'Disable'}</button>
+                            <button class="btn btn-danger" style="padding:6px 10px;font-size:12px;" onclick="deleteSmsKey('${id}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>`).join('') : '';
+                renderSmsStatus();
+            }, e => { document.getElementById('sms-key-list').innerHTML = '<div style="color:#dc2626;font-size:13px;">' + esc(dbErr(e)) + '</div>'; });
+            onValue(query(ref(db, 'sms_inbox'), limitToLast(1)), s => { Object.values(s.val() || {}).forEach(r => { lastSmsAt = r.receivedAt || 0; }); renderSmsStatus(); });
+        }
+
+        // --- BINANCE (India) ---
+        const bnId = (t) => String(t || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        window.addBinanceCredit = async () => {
+            if (role !== 'owner') return;
+            const id = bnId(document.getElementById('bn-trx').value), usdv = parseFloat(document.getElementById('bn-usd').value);
+            if (id.length < 5) return Swal.fire({ icon: 'warning', title: 'সঠিক Transaction ID দিন' });
+            if (!(usdv > 0)) return Swal.fire({ icon: 'warning', title: 'ডলারের পরিমাণ দিন' });
+            if ((await get(ref(db, 'binance_credits/' + id))).exists()) return Swal.fire({ icon: 'warning', title: 'এই ID আগেই দেওয়া আছে' });
+            await set(ref(db, 'binance_credits/' + id), { usd: usdv, at: Date.now() });
+            document.getElementById('bn-trx').value = ''; document.getElementById('bn-usd').value = '';
+            Swal.fire({ icon: 'success', title: 'Confirmed', text: 'প্লেয়ারকে বলুন এই ID দিয়ে VERIFY করতে।', timer: 2200, showConfirmButton: false });
+        };
+        window.deleteBinanceCredit = async (id) => { if (role === 'owner') await remove(ref(db, 'binance_credits/' + id)); };
+        window.saveBinanceSettings = async () => {
+            if (role !== 'owner') return;
+            await update(ref(db, 'app_settings'), { usd_rate: Number(document.getElementById('set-usd-rate').value) || 120, binance_contact: document.getElementById('set-binance-contact').value.trim() });
+            Swal.fire({ icon: 'success', title: 'Saved!', timer: 1300, showConfirmButton: false });
+        };
+        function loadBinance() {
+            onValue(ref(db, 'app_settings'), s => {
+                const d = s.val() || {};
+                document.getElementById('set-usd-rate').value = d.usd_rate || '';
+                document.getElementById('set-binance-contact').value = d.binance_contact || '';
+            });
+            onValue(ref(db, 'binance_credits'), s => {
+                const rows = Object.entries(s.val() || {}).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).slice(0, 60);
+                const nameOf = uid => { const u = allUsers.find(x => x.uid === uid); return u ? (u.username || u.email) : uid; };
+                document.getElementById('bn-list').innerHTML = rows.length ? rows.map(([id, c]) => `
+                    <div style="border-bottom:1px solid #eee;padding:9px 0;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                        <div><b style="word-break:break-all;">${esc(id)}</b> • $${esc(c.usd)}<br><span style="font-size:12px;color:${c.usedBy ? '#16a34a' : '#d97706'};">${c.usedBy ? 'ব্যবহৃত: ' + esc(nameOf(c.usedBy)) : 'অপেক্ষায় (ব্যবহার হয়নি)'}</span></div>
+                        ${c.usedBy ? '' : `<button class="btn btn-danger" style="padding:6px 10px;" onclick="deleteBinanceCredit('${esc(id)}')"><i class="fas fa-trash"></i></button>`}
+                    </div>`).join('') : "<div style='color:#64748b;font-size:13px;'>এখনো কিছু নেই।</div>";
+            });
+        }
+
+        // --- PUSH TEST ---
+        window.pushTest = async () => {
+            if (role !== 'owner') return Swal.fire({ icon: 'error', title: 'অনুমতি নেই', text: 'অ্যাডমিন ছাড়া এখানে কেউ ঢুকতে পারবে না।' });
+            try {
+                const token = await auth.currentUser.getIdToken();
+                const res = await fetch('/api/push-test', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token } });
+                const d = await res.json().catch(() => ({}));
+                const errs = d.errors ? Object.entries(d.errors).map(([k, v]) => `${k}: ${v}`).join('<br>') : '';
+                const hint = errs.includes('messaging/third-party-auth-error') || errs.includes('authentication-error') ? '<br>Google Cloud-এ Firebase Cloud Messaging API চালু করতে হবে।' : '';
+                Swal.fire({ icon: d.ok && d.sent ? 'success' : 'warning', title: d.ok ? `পাঠানো: ${d.sent || 0} / ফোন: ${d.tokens || 0}` : 'হয়নি',
+                    html: `<div style="font-size:13px;text-align:left;line-height:1.7;">${esc(d.message || '')}${errs ? '<br><b>এরর:</b><br>' + errs : ''}${hint}</div>` });
+            } catch (e) { Swal.fire({ icon: 'error', title: 'সার্ভারে পৌঁছানো যায়নি', text: e.message }); }
+        };
+
+        // --- SMS READER: health, counters, manual credit ---
+        window.copyText = async (t) => { try { await navigator.clipboard.writeText(t); } catch (e) {} Swal.fire({ icon: 'success', title: 'কপি হয়েছে', timer: 1000, showConfirmButton: false }); };
+        window.refreshReaderHealth = async () => {
+            const el = document.getElementById('rd-health'); if (!el) return;
+            document.getElementById('rd-origin').value = location.origin;
+            try {
+                const t0 = Date.now();
+                const r = await fetch('/health', { cache: 'no-store' }); const d = await r.json();
+                el.innerHTML = d.ok && d.firebase ? `<span style="color:#16a34a;">● সার্ভার চালু, ডাটাবেস সংযুক্ত (${Date.now() - t0}ms)</span>` : '<span style="color:#d97706;">● সার্ভার চালু কিন্তু Firebase Admin সংযুক্ত নয় — Render-এ FIREBASE_SERVICE_ACCOUNT দেখুন</span>';
+            } catch (e) { el.innerHTML = '<span style="color:#dc2626;">● সার্ভারে পৌঁছানো যায়নি (Render ঘুমিয়ে থাকলে ৩০ সেকেন্ড পর আবার চাপুন)</span>'; }
+        };
+        function readerCounters(inbox, unparsed) {
+            const day0 = new Date(); day0.setHours(0, 0, 0, 0); const t = day0.getTime();
+            const rows = Object.values(inbox || {}), bad = Object.values(unparsed || {});
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            set('rd-c-recv', rows.filter(r => (r.receivedAt || 0) >= t).length);
+            set('rd-c-used', rows.filter(r => r.usedBy && (r.receivedAt || 0) >= t).length);
+            set('rd-c-wait', rows.filter(r => !r.usedBy).length);
+            set('rd-c-bad', bad.filter(r => (r.receivedAt || 0) >= t).length);
+            const tot = rows.filter(r => (r.receivedAt || 0) >= t).reduce((a, r) => a + (Number(r.amount) || 0), 0);
+            set('rd-sum', 'আজ মোট এসেছে: ৳' + tot);
+        }
+        window.manualCredit = async (email, amount, trxId) => {
+            if (role !== 'owner') return Swal.fire({ icon: 'error', title: 'অনুমতি নেই', text: 'শুধু মালিক পারবে।' });
+            email = typeof email === 'string' ? email : document.getElementById('mc-email').value.trim();
+            amount = amount != null ? amount : document.getElementById('mc-amount').value;
+            trxId = typeof trxId === 'string' ? trxId : document.getElementById('mc-trx').value.trim();
+            if (!email || !(Number(amount) > 0)) return Swal.fire({ icon: 'warning', title: 'ইমেইল ও টাকা দিন' });
+            const ok = await Swal.fire({ icon: 'question', title: 'নিশ্চিত?', text: email + ' কে ৳' + amount + ' দেওয়া হবে।', showCancelButton: true, confirmButtonText: 'হ্যাঁ, দিন', cancelButtonText: 'না' });
+            if (!ok.isConfirmed) return;
+            try {
+                const token = await auth.currentUser.getIdToken();
+                const res = await fetch('/api/admin-credit', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, amount: Number(amount), trxId, note: 'manual from admin panel' }) });
+                const d = await res.json().catch(() => ({}));
+                if (d.ok) { Swal.fire({ icon: 'success', title: 'ব্যালান্স যোগ হয়েছে', text: '৳' + d.amount + (d.referralBonus ? ' (রেফার বোনাস: ৳' + d.referralBonus + ')' : '') }); ['mc-email', 'mc-amount', 'mc-trx'].forEach(i => { const e = document.getElementById(i); if (e) e.value = ''; }); }
+                else Swal.fire({ icon: 'error', title: 'হয়নি', text: d.message || 'সমস্যা হয়েছে' });
+            } catch (e) { Swal.fire({ icon: 'error', title: 'সার্ভারে পৌঁছানো যায়নি', text: e.message }); }
+        };
+        window.approveRequest = async (email, amount, trx) => {
+            if (!(Number(amount) > 0)) {
+                const r = await Swal.fire({ title: 'কত টাকা পেয়েছেন?', input: 'number', showCancelButton: true, confirmButtonText: 'এগিয়ে যান' });
+                if (!r.isConfirmed || !(Number(r.value) > 0)) return; amount = Number(r.value);
+            }
+            window.manualCredit(email, amount, trx);
+        };
+        window.creditFromInbox = async (trx, amount) => {
+            const r = await Swal.fire({ title: 'কাকে দেবেন?', input: 'email', inputLabel: trx + ' • ৳' + amount, inputPlaceholder: 'প্লেয়ারের ইমেইল', showCancelButton: true, confirmButtonText: 'এগিয়ে যান' });
+            if (r.isConfirmed && r.value) window.manualCredit(r.value.trim(), amount, trx);
+        };
+        setTimeout(() => { try { window.refreshReaderHealth(); } catch (e) {} }, 800);
+
+        // --- SMS INBOX ---
+        const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        function loadSmsInbox() {
+            let _inb = {}, _unp = {};
+            onValue(ref(db, 'sms_unparsed'), s => { _unp = s.val() || {}; readerCounters(_inb, _unp); });
+            onValue(ref(db, 'sms_inbox'), s => {
+                _inb = s.val() || {}; readerCounters(_inb, _unp);
+                const rows = Object.entries(s.val() || {}).sort((a, b) => (b[1].receivedAt || 0) - (a[1].receivedAt || 0)).slice(0, 40);
+                document.getElementById('sms-inbox-list').innerHTML = rows.length ? rows.map(([k, r]) => `
+                    <div style="border:1px solid #e5e7eb; border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:13px; line-height:1.6;">
+                        <b>${esc(r.method)}</b> • ৳${esc(r.amount)} • <b>${esc(r.txid || k)}</b>
+                        <span style="float:right; color:${r.usedBy ? '#16a34a' : '#64748b'};">${r.usedBy ? 'ব্যবহৃত' : 'অপেক্ষায়'}</span><br>
+                        ${r.usedBy ? '' : `<button class="btn btn-primary" style="padding:4px 10px; font-size:11.5px; margin:4px 0; background:#7c3aed;" onclick="creditFromInbox('${esc(r.txid || k)}', ${Number(r.amount) || 0})">ম্যানুয়াল ক্রেডিট</button><br>`}
+                        <span style="color:#64748b; font-size:12px;">${r.receivedAt ? new Date(r.receivedAt).toLocaleString() : ''}</span>
+                    </div>`).join('') : "<div style='color:#64748b;font-size:13px;'>এখনো কোনো SMS আসেনি।</div>";
+            });
+            onValue(ref(db, 'sms_unparsed'), s => {
+                const rows = Object.values(s.val() || {}).sort((a, b) => (b.receivedAt || 0) - (a.receivedAt || 0)).slice(0, 30);
+                document.getElementById('sms-unparsed-list').innerHTML = rows.length ? rows.map(r => `
+                    <div style="border:1px solid #fde68a; background:#fffbeb; border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:12.5px; line-height:1.6;">
+                        <b>${esc(r.from)}</b> • ${esc(r.reason)}<br><span style="word-break:break-word;">${esc(r.text)}</span>
+                    </div>`).join('') : "<div style='color:#64748b;font-size:13px;'>নেই।</div>";
+            });
+            onValue(ref(db, 'deposit_requests'), s => {
+                const rows = Object.entries(s.val() || {}).filter(([k, r]) => r.status === 'pending').sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0)).slice(0, 40);
+                const el = document.getElementById('dep-req-list'); if (!el) return;
+                el.innerHTML = rows.length ? rows.map(([k, r]) => `
+                    <div style="border:1px solid #fed7aa; background:#fff7ed; border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:13px; line-height:1.6;">
+                        <b>${esc(r.username)}</b> • ${esc(r.email)}<br>${esc(r.method)} • <b>${esc(r.trxId)}</b> • ৳${esc(r.amount == null ? '?' : r.amount)}<br>
+                        <button class="btn btn-primary" style="padding:4px 10px; font-size:11.5px; margin:4px 0; background:#16a34a;" onclick="approveRequest('${esc(r.email)}', ${Number(r.amount) || 0}, '${esc(r.trxId)}')">অ্যাপ্রুভ</button>
+                        <span style="color:#64748b; font-size:12px; margin-left:6px;">${r.createdAt ? new Date(r.createdAt).toLocaleString() : ''}</span>
+                    </div>`).join('') : "<div style='color:#64748b;font-size:13px;'>নেই।</div>";
+            });
+            onValue(ref(db, 'auto_pay'), s => {
+                const rows = Object.entries(s.val() || {}).sort((a, b) => (b[1].timestamp || 0) - (a[1].timestamp || 0)).slice(0, 40);
+                document.getElementById('autopay-used-list').innerHTML = rows.length ? rows.map(([k, r]) => `
+                    <div style="border-bottom:1px solid #eee; padding:8px 0; font-size:13px;"><b>${esc(r.trxId || k)}</b> • ৳${esc(r.amount)} • ${esc(r.username || r.userId)}<br><span style="color:#64748b;font-size:12px;">${esc(r.date)}</span></div>`).join('') : "<div style='color:#64748b;font-size:13px;'>নেই।</div>";
+            });
+        }
+
+        // --- SETTINGS ---
+        function loadSettings() {
+            onValue(ref(db, 'app_settings'), s => {
+                const d = s.val();
+                if(d) {
+                    document.getElementById('set-app-name').value = d.app_name || '';
+                    document.getElementById('set-app-logo').value = d.app_logo || '';
+                    document.getElementById('set-notice').value = d.notice || '';
+                    document.getElementById('set-popup').value = d.popup_text || '';
+                    document.getElementById('set-show-popup').value = d.show_popup ? 'true' : 'false';
+                    document.getElementById('set-bkash').value = d.bkash_number || '';
+                    document.getElementById('set-nagad').value = d.nagad_number || '';
+                    document.getElementById('set-rocket').value = d.rocket_number || '';
+                    document.getElementById('set-support').value = d.support_link || '';
+                    document.getElementById('set-sup-tg').value = d.support_telegram || '';
+                    document.getElementById('set-sup-wa').value = d.support_whatsapp || '';
+                    document.getElementById('set-sup-imo').value = d.support_imo || '';
+                    document.getElementById('set-website').value = d.website_link || '';
+                    document.getElementById('set-youtube').value = d.youtube_link || '';
+                    document.getElementById('set-facebook').value = d.facebook_link || '';
+                    document.getElementById('set-telegram').value = d.telegram_link || '';
+                    document.getElementById('set-whatsapp').value = d.whatsapp_link || '';
+                    document.getElementById('set-apk').value = d.apk_link || '';
+                    document.getElementById('set-ref-enabled').value = d.referral_enabled === false ? 'false' : 'true';
+                    document.getElementById('set-ref-bonus').value = d.referral_bonus != null ? d.referral_bonus : 10;
+                    document.getElementById('set-ref-min').value = d.referral_min_deposit != null ? d.referral_min_deposit : 100;
+                    document.getElementById('set-maint').value = d.maintenance_mode === true ? 'true' : 'false';
+                    document.getElementById('set-maint-text').value = d.maintenance_text || '';
+                    document.getElementById('set-vid-add').value = d.how_to_add_money_link || '';
+                    document.getElementById('set-vid-join').value = d.how_to_play_link || '';
+                    document.getElementById('set-vid-room').value = d.how_to_get_room_id_link || '';
+                }
+            });
+        }
+
+        window.saveSettings = () => {
+            const data = {
+                app_name: document.getElementById('set-app-name').value,
+                app_logo: document.getElementById('set-app-logo').value,
+                notice: document.getElementById('set-notice').value,
+                popup_text: document.getElementById('set-popup').value,
+                show_popup: document.getElementById('set-show-popup').value === 'true',
+                bkash_number: document.getElementById('set-bkash').value,
+                nagad_number: document.getElementById('set-nagad').value,
+                rocket_number: document.getElementById('set-rocket').value,
+                support_link: document.getElementById('set-support').value,
+                support_telegram: document.getElementById('set-sup-tg').value.trim(),
+                support_whatsapp: document.getElementById('set-sup-wa').value.trim(),
+                support_imo: document.getElementById('set-sup-imo').value.trim(),
+                website_link: document.getElementById('set-website').value.trim(),
+                youtube_link: document.getElementById('set-youtube').value.trim(),
+                facebook_link: document.getElementById('set-facebook').value.trim(),
+                telegram_link: document.getElementById('set-telegram').value.trim(),
+                whatsapp_link: document.getElementById('set-whatsapp').value.trim(),
+                apk_link: document.getElementById('set-apk').value.trim(),
+                referral_enabled: document.getElementById('set-ref-enabled').value === 'true',
+                referral_bonus: Number(document.getElementById('set-ref-bonus').value) || 0,
+                referral_min_deposit: Number(document.getElementById('set-ref-min').value) || 0,
+                maintenance_mode: document.getElementById('set-maint').value === 'true',
+                maintenance_text: document.getElementById('set-maint-text').value.trim(),
+                how_to_add_money_link: document.getElementById('set-vid-add').value,
+                how_to_play_link: document.getElementById('set-vid-join').value,
+                how_to_get_room_id_link: document.getElementById('set-vid-room').value
+            };
+            update(ref(db, 'app_settings'), data);
+            Swal.fire({icon: 'success', title: 'Saved!', timer: 1500, showConfirmButton: false});
+        };
+
+        // --- SLIDERS ---
+        function loadSliders() {
+            onValue(ref(db, 'app_settings/banners'), s => {
+                const d = s.val();
+                const list = document.getElementById('slider-list');
+                list.innerHTML = "";
+                if(d) {
+                    Object.entries(d).forEach(([k, v]) => {
+                        list.innerHTML += `
+                        <div class="flat-card" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px;">
+                            <div style="display:flex; align-items:center; gap:14px;">
+                                <img src="${v.img}" style="width:70px; height:40px; object-fit:cover; border-radius:8px;">
+                                <div style="font-size:12px; color:var(--text-gray);">${v.link ? 'Linked' : 'No link'}</div>
+                            </div>
+                            <button class="btn btn-danger" onclick="deleteSlider('${k}')"><i class="fas fa-trash"></i></button>
+                        </div>`;
+                    });
+                } else {
+                    list.innerHTML = "<div style='text-align:center; padding:30px; color:var(--text-gray);'>No banners</div>";
+                }
+            });
+        }
+
+        window.addSlider = () => {
+            const img = document.getElementById('new-slider-img').value;
+            const link = document.getElementById('new-slider-link').value;
+            if(!img) return Swal.fire('Error', 'Image URL required', 'error');
+            push(ref(db, 'app_settings/banners'), { img, link: link || '' });
+            document.getElementById('new-slider-img').value = "";
+            document.getElementById('new-slider-link').value = "";
+            Swal.fire({icon:'success', title:'Added', timer:1000, showConfirmButton:false});
+        };
+
+        window.deleteSlider = (k) => remove(ref(db, `app_settings/banners/${k}`));
+
+        // --- NOTIFICATIONS ---
+        window.sendNotification = () => {
+            const title = document.getElementById('notif-title').value;
+            const body = document.getElementById('notif-body').value;
+            if(!title || !body) return Swal.fire('Error', 'Fill all fields', 'error');
+            push(ref(db, 'notifications'), { title, body, ts: Date.now(), time: new Date().toLocaleString() });
+            Swal.fire({icon: 'success', title: 'Sent!', timer: 1500, showConfirmButton: false});
+            document.getElementById('notif-title').value = "";
+            document.getElementById('notif-body').value = "";
+        };
+    </script>
+<script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/admin-sw.js', { scope: '/admin' }).catch(() => {})); }</script>
+</body>
+</html>

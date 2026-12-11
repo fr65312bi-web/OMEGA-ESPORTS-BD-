@@ -1,0 +1,18 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.omegaesportsbd.app",
+      "sha256_cert_fingerprints": ["0B:14:7A:C0:50:85:1E:36:69:79:E4:C9:D0:3F:CF:09:79:1B:B6:A1:FF:4A:B0:06:3F:FC:31:98:26:AC:02:5E"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.omegaesportsbd.admin",
+      "sha256_cert_fingerprints": ["0B:14:7A:C0:50:85:1E:36:69:79:E4:C9:D0:3F:CF:09:79:1B:B6:A1:FF:4A:B0:06:3F:FC:31:98:26:AC:02:5E"]
+    }
+  }
+]
